@@ -1,0 +1,15 @@
+[package]
+name = "release-updater"
+version = "0.1.0"
+edition = "2024"
+description = "Updates a program from its GitHub releases: the latest version, a download checked against SHA256SUMS, the file swapped in place"
+license = "MIT"
+
+[dependencies]
+# The system's TLS (SChannel on Windows, OpenSSL on Linux): nothing to build.
+ureq = { version = "3", default-features = false, features = ["json", "native-tls"] }
+serde_json = "1"
+sha2 = "0.10"
+# Replaces the running program, also on Windows where a running .exe
+# cannot be overwritten.
+self-replace = "1"
